@@ -54,10 +54,38 @@ export function scenarioList(raw) {
   return list;
 }
 
+/*
+ * 窄屏大字号可见布局稳定性矩阵：
+ * 390px 宽、1.3–1.6 倍字号，覆盖常规工况与慢速弱网工况，
+ * 以及单层/多层路线、不同时段数量和无台阶不可达反馈。
+ */
+export const stabilityScenarioRaw=[
+  {name:'narrow-13-normal',service:'care',actions:['route','slots'],
+    width:390,height:844,textScale:1.3,samples:1},
+  {name:'narrow-16-normal',service:'care',actions:['route','slots'],
+    width:390,height:844,textScale:1.6,samples:1},
+  {name:'narrow-14-slow',service:'care',actions:['route','slots'],
+    width:390,height:844,textScale:1.4,cpu:3,latency:70,throughput:3000,
+    graphDelay:120,windowsDelay:160,samples:1},
+  {name:'narrow-16-slow',service:'care',actions:['route','slots'],
+    width:390,height:844,textScale:1.6,cpu:3,latency:70,throughput:3000,
+    graphDelay:180,windowsDelay:220,samples:1},
+  {name:'narrow-16-meal',service:'canteen',actions:['slots'],minutes:620,people:12,
+    width:390,height:844,textScale:1.6,cpu:2,latency:65,throughput:3000,windowsDelay:150,samples:1},
+  {name:'narrow-15-blocked',service:'care',actions:['route'],mode:'stepfree',closedEdges:['edge-8'],
+    width:390,height:844,textScale:1.5,graphDelay:140,samples:1},
+  {name:'narrow-15-meal-route',service:'canteen',actions:['route','slots'],minutes:620,
+    width:390,height:844,textScale:1.5,cpu:2,latency:60,throughput:3000,
+    graphDelay:130,windowsDelay:170,samples:1},
+];
+
+export const stabilityScenarios=scenarioList(stabilityScenarioRaw);
+
 export const defaultScenarios=[
   {name:'desk-care',service:'care',mode:'stepfree',samples:1},
   {name:'small-meal',service:'canteen',actions:['slots'],width:390,height:844,textScale:1.3,
     cpu:3,latency:65,throughput:3000,windowsDelay:150,samples:1,minutes:620},
   {name:'stair-alternative',service:'care',mode:'stepfree',actions:['route'],closedEdges:['edge-8'],
     graphDelay:100,width:390,height:800,samples:1},
+  ...stabilityScenarioRaw,
 ];

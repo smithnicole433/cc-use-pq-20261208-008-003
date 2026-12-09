@@ -10,6 +10,15 @@ export const limits={
   homeTransfer:600000,
   blockingMs:1300,
   cls:0.5,
+  // 可见布局稳定性验收：大字号常规加载首页 CLS≤0.25；
+  // 任意检查点无页面级横向溢出；关键控件异步加载/重算后文档坐标位移≤6px；
+  // 功能阶段含近期输入的单条偏移单独核对，超过 0.15 视为稳定性回退；
+  // 关键操作控件滚动后必须完整位于视口内。
+  homeCls:0.25,
+  overflowPx:0,
+  controlMovePx:6,
+  interactionShift:0.15,
+  reachabilityFail:0,
 };
 
 export function validateLimits(raw={}) {
@@ -91,6 +100,12 @@ export function evaluateScenario(spec,samples,manifest,budgets) {
   distributions.blockingMs=metric(samples.map(sample=>Object.values(sample.trace.blocking)
     .reduce((sum,item)=>sum+item.blocking,0)));
   distributions.cls=metric(samples.map(sample=>sample.trace.cls));
+  if(samples.some(sample=>!sample.stability)) throw new Error('样本缺少布局稳定性观测');
+  distributions.homeCls=metric(samples.map(sample=>sample.trace.stageShifts.home));
+  distributions.overflowPx=metric(samples.map(sample=>sample.stability.overflowMax));
+  distributions.controlMovePx=metric(samples.map(sample=>sample.stability.controlMoveMax));
+  distributions.interactionShift=metric(samples.map(sample=>sample.stability.interactionShiftMax));
+  distributions.reachabilityFail=metric(samples.map(sample=>sample.stability.reachabilityFailCount));
   const checks=Object.entries(distributions).map(([key,value])=>evaluate(key,value.p95,budgets));
   return {
     spec,browser:[...versions][0],distributions,checks,

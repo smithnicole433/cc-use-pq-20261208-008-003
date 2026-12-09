@@ -32,7 +32,11 @@ function sample(number=1) {
   return {
     identity:'test',layout:'lazy',name:'check',sample:number,browser:'141',
     observed:{route:{status:'reachable'}},
-    trace:{segments,groups:groupResources(records),blocking:taskMetrics([],segments),cls:.025,navigationBytes:500},
+    trace:{segments,groups:groupResources(records),blocking:taskMetrics([],segments),cls:.025,
+      stageShifts:{home:0,search:0,route:0,slots:0},navigationBytes:500},
+    stability:{overflowMax:0,overflowAt:[],overflowElementMax:0,controlDeltas:[],controlRange:{},
+      controlMoveMax:0,phaseShifts:{},interactionShiftMax:0,reachability:{},reachabilityFailures:[],
+      reachabilityFailCount:0,pointCount:0,shiftCount:0},
     requests:[{path:'/data/graph',status:200},{path:'/data/windows/care',status:200}],
   };
 }

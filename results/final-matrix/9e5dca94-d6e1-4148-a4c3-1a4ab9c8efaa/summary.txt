@@ -1,0 +1,82 @@
+便民导览发布性能验收
+预算通过
+
+lazy 2bcdc513621bca4bd34d1b5c4c6912366fd6b93f2803d7440f40911bd3c46f57
+  PASS initialGzip 3294.000 / 18000
+  PASS allScriptGzip 9576.000 / 35000
+narrow-13-normal Chromium 141.0.7390.37
+  PASS homeMs 79.400 / 7000
+  PASS searchMs 0.300 / 1500
+  PASS routeMs 36.200 / 3000
+  PASS slotsMs 29.000 / 3000
+  PASS homeTransfer 8595.000 / 600000
+  PASS blockingMs 0.000 / 1300
+  PASS cls 0.000 / 0.5
+  PASS homeCls 0.000 / 0.25
+  PASS overflowPx 0.000 / 0
+  PASS controlMovePx 0.000 / 6
+  PASS interactionShift 0.011 / 0.15
+  PASS reachabilityFail 0.000 / 0
+narrow-16-normal Chromium 141.0.7390.37
+  PASS homeMs 89.900 / 7000
+  PASS searchMs 0.300 / 1500
+  PASS routeMs 35.000 / 3000
+  PASS slotsMs 24.600 / 3000
+  PASS homeTransfer 8595.000 / 600000
+  PASS blockingMs 0.000 / 1300
+  PASS cls 0.000 / 0.5
+  PASS homeCls 0.000 / 0.25
+  PASS overflowPx 0.000 / 0
+  PASS controlMovePx 0.000 / 6
+  PASS interactionShift 0.031 / 0.15
+  PASS reachabilityFail 0.000 / 0
+narrow-14-slow Chromium 141.0.7390.37
+  PASS homeMs 306.700 / 7000
+  PASS searchMs 1.000 / 1500
+  PASS routeMs 144.700 / 3000
+  PASS slotsMs 169.200 / 3000
+  PASS homeTransfer 8595.000 / 600000
+  PASS blockingMs 0.000 / 1300
+  PASS cls 0.000 / 0.5
+  PASS homeCls 0.000 / 0.25
+  PASS overflowPx 0.000 / 0
+  PASS controlMovePx 0.000 / 6
+  PASS interactionShift 0.022 / 0.15
+  PASS reachabilityFail 0.000 / 0
+narrow-16-slow Chromium 141.0.7390.37
+  PASS homeMs 308.100 / 7000
+  PASS searchMs 1.400 / 1500
+  PASS routeMs 208.700 / 3000
+  PASS slotsMs 233.400 / 3000
+  PASS homeTransfer 8595.000 / 600000
+  PASS blockingMs 36.000 / 1300
+  PASS cls 0.000 / 0.5
+  PASS homeCls 0.000 / 0.25
+  PASS overflowPx 0.000 / 0
+  PASS controlMovePx 0.000 / 6
+  PASS interactionShift 0.031 / 0.15
+  PASS reachabilityFail 0.000 / 0
+narrow-16-meal Chromium 141.0.7390.37
+  PASS homeMs 294.500 / 7000
+  PASS searchMs 0.700 / 1500
+  PASS slotsMs 161.600 / 3000
+  PASS homeTransfer 8595.000 / 600000
+  PASS blockingMs 0.000 / 1300
+  PASS cls 0.000 / 0.5
+  PASS homeCls 0.000 / 0.25
+  PASS overflowPx 0.000 / 0
+  PASS controlMovePx 0.000 / 6
+  PASS interactionShift 0.011 / 0.15
+  PASS reachabilityFail 0.000 / 0
+narrow-15-blocked Chromium 141.0.7390.37
+  PASS homeMs 87.200 / 7000
+  PASS searchMs 0.300 / 1500
+  PASS routeMs 152.100 / 3000
+  PASS homeTransfer 8595.000 / 600000
+  PASS blockingMs 0.000 / 1300
+  PASS cls 0.000 / 0.5
+  PASS homeCls 0.000 / 0.25
+  PASS overflowPx 0.000 / 0
+  PASS controlMovePx 0.000 / 6
+  PASS interactionShift 0.000 / 0.15
+  PASS reachabilityFail 0.000 / 0

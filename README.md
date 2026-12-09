@@ -6,10 +6,20 @@
 
 项目锁定 Node.js 22.23.4、Rollup 3.29.5 和 Playwright Core 1.56.0，使用预装 Chromium 1194。用 `npm run build` 在 dist/lazy 生成分功能加载的实际发布物。随后运行 `node cli.js serve`，终端显示本地回环地址。指定 `--layout eager` 构建单包，已存在的构建目录只允许相同内容重复构建。
 
-`npm test` 运行领域、真实构建、服务和浏览器测试。使用 `npm run acceptance` 在固定浏览器下以同等工况比较整包和拆包的功能、首屏资源和操作性能。可以用 `node cli.js examine --config fixtures/slow.json --layout lazy` 运行指定工况。完整样本写入独立结果目录，`node cli.js inspect --report results/<编号>/report.json` 回读并重新核对资源与预算。预算超限退出码 2，运行错误退出码 1。
+`npm test` 运行领域、真实构建、服务和浏览器测试。使用 `npm run acceptance` 在固定浏览器下以同等工况比较整包和拆包的功能、首屏资源和操作性能。可以用 `node cli.js examine --config fixtures/slow.json --layout lazy` 运行指定工况（该配置固化了 390px 宽、1.3–1.6 倍字号的慢速与常规稳定性矩阵）。完整样本写入独立结果目录，`node cli.js inspect --report results/<编号>/report.json` 回读并重新核对资源与预算。预算超限退出码 2，运行错误退出码 1。
+
+## 窄屏大字号与布局稳定性验收
+
+页面按 390px 窄屏和 1.3–1.6 倍字号设计：筛选表单为可收缩网格，所有控件 `min-width:0` 并随字号使用 rem 尺寸；主内容任何检查点都不得横向溢出（验收阈值 `overflowPx=0`）。楼层示意图以固定坐标画布放在 `.map-scroll` 自身横向滚动区域内，宽图在区域内浏览而不撑开页面；无台阶不可达（服务本身无入口或通道关闭）时，路线结果区显示带 `role="status"` 的稳定提示与下一步建议，且清空示意图。时段行在窄屏改为上下排列，选择按钮保持完整点击区域。
+
+异步加载采用“操作区先就位、结果区后填充”：点击路线/时段后立即显示带旋转指示的状态块；功能脚本加载后马上挂载出发入口、出行模式、规划路线或人数、刷新等关键控件（按钮在数据到达前禁用并标明忙碌），图数据或时段数据到达后只更新结果/列表区域，关键控件不重建、不位移。字号工况由测试注入脚本在首次布局前写入根字号（MutationObserver 兜底），避免“先按 16px 布局再放大”的人为 CLS。
+
+`observatory/stability.js` 在真实浏览器中采集关键控件在各检查点与 80ms 连续采样中的文档坐标、页面溢出元素和全部 layout-shift（含 `hadRecentInput`、即用户点击之后发生的偏移，单独归入 `phaseShifts`/`interactionShift`，不与 CLS 窗口混用），并在每个功能结束时滚动核对关键控件确实完整位于视口。`gate.js` 在原有预算外增加：`homeCls≤0.25`（大字号常规加载首页 CLS，1.3/1.6 常规工况为硬性断言）、`overflowPx=0`、`controlMovePx≤6`（跨异步边界的控件文档坐标位移）、`interactionShift≤0.15`（功能阶段含近期输入的单条最大偏移，仅作回退核对）、`reachabilityFail=0`。矩阵见 `observatory/scenarios.js` 的 `stabilityScenarioRaw`（已并入 `defaultScenarios`，`npm run acceptance` 同时跑 eager/lazy）与 `fixtures/slow.json`；`tests/stability.test.js` 对矩阵结果、阈值、业务结果一致性和归约函数做验收。
 
 ## 数据与测量
 
 工作日从周一编号 1 到周日 7，时间以当日分钟传递；路段长度为预计通行秒数，通道只允许在开放区间内通过，若提前抵达可等待开放，路线时长含等待，无台阶路线排除楼梯。服务是否开放以抵达时刻为准。时段选择考虑到达时间、可用人数和当前日期。目录和时段查询是只读的。
 
 每轮测量为独立 Chromium 上下文，网络、CPU、字号与视窗由工况指定。检查真实出现的设施和时段、规划路径与楼层、脚本真实加载范围。首屏时长取导航起点至服务目录准备完成，功能时长取异步操作开始至业务结果渲染标记，收集真实 FCP/LCP、布局偏移和长任务。布局偏移按无近期输入的会话窗口最大和计算；交互期间发生但排除在 CLS 外的原始偏移仍保留。每阶段请求按开始时间划分，传输量包含网络开销，导航单独计量。gzip 与 Brotli 资源尺寸都随实际产物清单登记，静态资源按协商编码传输。预算使用样本最近排名 p95，小量样本时即最大值。报告包含原始页面标记、HTTP 记录、资源与用户结果，比较时要求同一工况、浏览器版本及一致的业务结果。
+
+除 `trace` 的 CLS/阶段偏移外，每个样本还带 `stability` 记录：检查点控件坐标与位移、溢出、含近期输入的阶段偏移和滚动可达性，由 `tests/stability.test.js` 与 `gate.js` 的稳定性预算共同验收。

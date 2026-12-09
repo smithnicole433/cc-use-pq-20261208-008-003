@@ -1,7 +1,23 @@
 {
   "scenarios": [
     {
-      "name": "small-care",
+      "name": "narrow-13-normal",
+      "service": "care",
+      "actions": ["route", "slots"],
+      "width": 390,
+      "height": 844,
+      "textScale": 1.3
+    },
+    {
+      "name": "narrow-16-normal",
+      "service": "care",
+      "actions": ["route", "slots"],
+      "width": 390,
+      "height": 844,
+      "textScale": 1.6
+    },
+    {
+      "name": "narrow-14-slow",
       "service": "care",
       "actions": ["route", "slots"],
       "width": 390,
@@ -12,6 +28,58 @@
       "throughput": 3000,
       "graphDelay": 120,
       "windowsDelay": 160
+    },
+    {
+      "name": "narrow-16-slow",
+      "service": "care",
+      "actions": ["route", "slots"],
+      "width": 390,
+      "height": 844,
+      "textScale": 1.6,
+      "cpu": 3,
+      "latency": 70,
+      "throughput": 3000,
+      "graphDelay": 180,
+      "windowsDelay": 220
+    },
+    {
+      "name": "narrow-16-meal",
+      "service": "canteen",
+      "actions": ["slots"],
+      "minutes": 620,
+      "people": 12,
+      "width": 390,
+      "height": 844,
+      "textScale": 1.6,
+      "cpu": 2,
+      "latency": 65,
+      "throughput": 3000,
+      "windowsDelay": 150
+    },
+    {
+      "name": "narrow-15-blocked",
+      "service": "care",
+      "actions": ["route"],
+      "mode": "stepfree",
+      "closedEdges": ["edge-8"],
+      "width": 390,
+      "height": 844,
+      "textScale": 1.5,
+      "graphDelay": 140
+    },
+    {
+      "name": "narrow-15-meal-route",
+      "service": "canteen",
+      "actions": ["route", "slots"],
+      "minutes": 620,
+      "width": 390,
+      "height": 844,
+      "textScale": 1.5,
+      "cpu": 2,
+      "latency": 60,
+      "throughput": 3000,
+      "graphDelay": 130,
+      "windowsDelay": 170
     }
   ]
 }

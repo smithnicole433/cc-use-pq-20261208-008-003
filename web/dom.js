@@ -39,6 +39,15 @@ export function alertText(root,text) {
   root.replaceChildren(make('p',text,{role:'alert',class:'notice'}));
 }
 
+export function loadingBlock(text='正在加载…') {
+  const node=make('p','',{class:'loading',role:'status'});
+  node.append(
+    make('span','',{class:'loading-spinner','aria-hidden':'true'}),
+    make('span',text,{class:'loading-text'}),
+  );
+  return node;
+}
+
 export function marker(name) {
   performance.mark(name);
 }

@@ -1,4 +1,4 @@
-import {make,button,field,select,marker,serviceHeader} from '../dom.js';
+import {make,button,field,select,marker,serviceHeader,loadingBlock} from '../dom.js';
 import {entrances,timeLabel} from '../../domain/community.js';
 import {makeNetwork,eligibleJourney,groupSteps,edgeLabels} from '../../domain/journey.js';
 
@@ -6,10 +6,14 @@ function drawMap(container,network,route) {
   container.replaceChildren();
   const floors=[...new Set(route.nodes.map(node=>node.floor))];
   for (const floor of floors) {
+    // 标题放在滚动区域之外作为图注；坐标画布内只保留节点针脚，避免大字号下标题与针脚重叠。
+    const figure=make('figure','',{class:'map-figure'});
+    const caption=make('figcaption',floor===0?'室外示意图':floor+'层示意图',{class:'floor-caption'});
+    // 较宽的楼层示意图放入自身横向浏览区域，不撑开页面主内容；键盘可聚焦后方向键滚动。
+    const viewport=make('div','',{class:'map-scroll',tabindex:'0',role:'region',
+      'aria-label':floor===0?'室外示意图区域，可左右滚动查看':floor+'层示意图区域，可左右滚动查看'});
     const frame=make('div','',{class:'floor-map','data-floor':floor,role:'img',
       'aria-label':floor===0?'室外示意图':floor+'层示意图'});
-    const title=make('strong',floor===0?'室外':floor+'F',{class:'floor-title'});
-    frame.append(title);
     for (const node of network.nodes.values()) {
       if (node.floor!==floor) continue;
       const active=route.nodes.some(item=>item.id===node.id);
@@ -18,11 +22,25 @@ function drawMap(container,network,route) {
       pin.style.top=node.y+'%';
       frame.append(pin);
     }
-    container.append(frame);
+    viewport.append(frame);
+    figure.append(caption,viewport);
+    container.append(figure);
   }
 }
 
-function presentRoute(result,map,output,network) {
+function routeFeedback(result,service) {
+  const box=make('div','',{class:'route-feedback',role:'status'});
+  if (result.status==='inaccessible') {
+    box.append(make('strong','暂无无台阶路线'));
+    box.append(make('p',service.title+'没有无台阶入口，只能经台阶到达。可把出行模式切换为「步行」查看台阶路线，或返回选择其他服务。'));
+  } else {
+    box.append(make('strong','当前条件没有可行路线'));
+    box.append(make('p','所选出发入口、出行模式或时段内没有可用通道。可更换出发入口，或切换为「步行」模式后重新规划。'));
+  }
+  return box;
+}
+
+function presentRoute(result,map,output,network,service) {
   output.replaceChildren();
   map.replaceChildren();
   output.dataset.routeStatus=result.status;
@@ -30,7 +48,7 @@ function presentRoute(result,map,output,network) {
   if (result.status!=='reachable') {
     output.dataset.seconds='';
     delete output.dataset.path;
-    output.append(make('p',result.status==='inaccessible'?'该服务没有无台阶入口。':'当前条件没有可行路线。',{role:'status'}));
+    output.append(routeFeedback(result,service));
     return;
   }
   output.dataset.seconds=String(result.seconds);
@@ -50,27 +68,40 @@ function presentRoute(result,map,output,network) {
   drawMap(map,network,result);
 }
 
-export function mountWayfinding(container,{service,criteria,graph,onCalculated}) {
-  const network=makeNetwork(graph);
+export function mountWayfinding(container,{service,criteria,graphPromise,onCalculated,isCurrent}) {
   const root=make('section','',{class:'feature route-feature','data-feature':'route'});
   root.append(serviceHeader(service));
   const form=make('form','',{class:'inline-form'});
   const origin=select(entrances,'origin','gate');
   const mode=select([{value:'walk',label:'步行'},{value:'stepfree',label:'无台阶'}],'mode','walk');
-  const submit=button('规划路线','calculate-route');
+  const submit=button('规划路线','calculate-route',{disabled:true});
   form.append(field('出发入口',origin),field('出行模式',mode),submit);
-  const output=make('div','',{id:'route-result','aria-live':'polite'});
+  const output=make('div','',{id:'route-result','aria-live':'polite','aria-busy':'true'});
   const map=make('div','',{id:'route-map',class:'map-stack'});
+  output.append(loadingBlock('路线与楼层示意图数据加载中…'));
   root.append(form,output,map);
+  container.replaceChildren(root);
+
+  let network=null;
   function calculate() {
+    if (!network) return;
     marker('route-calc-begin');
     const result=eligibleJourney(network,service,{...criteria,from:origin.value,mode:mode.value});
-    presentRoute(result,map,output,network);
-    onCalculated(result);
+    presentRoute(result,map,output,network,service);
+    output.setAttribute('aria-busy','false');
+    onCalculated?.(result);
     marker('route-calc-end');
   }
-  submit.addEventListener('click',calculate);
+  submit.addEventListener('click',event=>{event.preventDefault();calculate();});
   form.addEventListener('submit',event=>{event.preventDefault();calculate();});
-  container.replaceChildren(root);
-  calculate();
+
+  // 操作区已随脚本立即就位；图数据到达后再计算并填充结果区，控件本身不再重建或移位。
+  const ready=(async()=>{
+    const graph=await graphPromise;
+    if (isCurrent&&!isCurrent()) return;
+    network=makeNetwork(graph);
+    submit.disabled=false;
+    calculate();
+  })();
+  return {ready};
 }

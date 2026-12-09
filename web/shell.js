@@ -1,5 +1,5 @@
-import {categories,listServices,isOpen,parseClock,timeLabel} from '../domain/community.js';
-import {make,field,button,select,getJson,alertText,marker} from './dom.js';
+import {listServices,isOpen,parseClock,timeLabel} from '../domain/community.js';
+import {make,button,getJson,alertText,marker,loadingBlock} from './dom.js';
 
 const list=document.getElementById('facility-list');
 const panel=document.getElementById('feature-panel');
@@ -9,24 +9,22 @@ const controls=document.getElementById('view-controls');
 const count=document.getElementById('facility-count');
 const title=document.getElementById('selected-title');
 
+const day=document.getElementById('day');
+const clock=document.getElementById('clock');
+const category=document.getElementById('category');
+const query=document.getElementById('query');
+const openOnly=document.getElementById('open-only');
+const accessibleOnly=document.getElementById('accessible-only');
+
 const state={
   services:[],
-  criteria:{day:1,minutes:600,category:'',text:'',openOnly:false,accessibleOnly:false},
+  criteria:{day:Number(day.value),minutes:parseClock(clock.value),category:category.value,
+    text:query.value,openOnly:openOnly.checked,accessibleOnly:accessibleOnly.checked},
   service:null,
   feature:null,
   route:null,
   generation:0,
 };
-
-const day=select(Array.from({length:7},(_,i)=>({value:i+1,label:'周'+['一','二','三','四','五','六','日'][i]})),'day',1);
-const clock=make('input','',{type:'time',id:'clock',value:'10:00'});
-const category=select([{value:'',label:'全部'},...categories.map(value=>({value,label:value}))],'category','');
-const query=make('input','',{type:'search',id:'query',placeholder:'搜索服务'});
-const openOnly=make('input','',{type:'checkbox',id:'open-only'});
-const accessibleOnly=make('input','',{type:'checkbox',id:'accessible-only'});
-filter.append(field('日期',day),field('计划到访',clock),field('服务类别',category),
-  field('关键词',query),field('仅开放',openOnly),field('无台阶服务',accessibleOnly),
-  make('button','查询',{type:'submit',id:'search'}));
 
 function setStatus(text) {
   status.textContent=text;
@@ -63,6 +61,8 @@ function closeFeature() {
   state.service=null;
   state.route=null;
   panel.hidden=true;
+  panel.dataset.ready='';
+  panel.dataset.busy='';
   panel.replaceChildren();
   controls.replaceChildren();
   title.textContent='';
@@ -77,9 +77,15 @@ function selectService(id) {
   state.route=null;
   title.textContent=service.title;
   panel.hidden=false;
+  panel.dataset.ready='false';
+  panel.dataset.busy='';
   panel.replaceChildren(make('p','请选择路线规划或服务时段。'));
   updateControls();
   setStatus('已选择 '+service.title);
+}
+
+function isCurrentGeneration(generation) {
+  return state.generation===generation;
 }
 
 async function displayFeature(feature) {
@@ -88,31 +94,45 @@ async function displayFeature(feature) {
   const generation=++state.generation;
   state.feature=feature;
   panel.hidden=false;
-  panel.replaceChildren(make('p','正在加载…',{role:'status',class:'loading'}));
   panel.dataset.ready='false';
+  panel.dataset.busy='true';
+  panel.replaceChildren(loadingBlock(feature==='route'?'正在加载路线功能…':'正在加载时段功能…'));
   marker(feature+'-load-begin');
   try {
     if (feature==='route') {
-      const [module,graph]=await Promise.all([
-        import('./features/wayfinding.js'),
-        getJson('/data/graph'),
-      ]);
-      if (state.generation!==generation) return;
-      module.mountWayfinding(panel,{service,criteria:state.criteria,graph,onCalculated(result){state.route=result;}});
+      // 脚本与数据并行获取；脚本就绪后立即挂载操作区，数据到达后只更新结果区域，
+      // 出行模式与路线操作控件不会因异步内容出现而移位。
+      const modulePromise=import('./features/wayfinding.js');
+      const graphPromise=getJson('/data/graph');
+      const module=await modulePromise;
+      if (!isCurrentGeneration(generation)) return;
+      const handle=module.mountWayfinding(panel,{
+        service,criteria:state.criteria,graphPromise,
+        isCurrent:()=>isCurrentGeneration(generation),
+        onCalculated(result){ if (isCurrentGeneration(generation)) state.route=result; },
+      });
+      await handle.ready;
+      if (!isCurrentGeneration(generation)) return;
     } else if (feature==='slots') {
-      const [module,windows]=await Promise.all([
-        import('./features/timetable.js'),
-        getJson('/data/windows/'+encodeURIComponent(service.id)),
-      ]);
-      if (state.generation!==generation) return;
-      module.mountTimetable(panel,{service,criteria:state.criteria,windows,
-        travelSeconds:state.route?.status==='reachable'?state.route.seconds:null});
+      const modulePromise=import('./features/timetable.js');
+      const windowsPromise=getJson('/data/windows/'+encodeURIComponent(service.id));
+      const module=await modulePromise;
+      if (!isCurrentGeneration(generation)) return;
+      const handle=module.mountTimetable(panel,{
+        service,criteria:state.criteria,windowsPromise,
+        travelSeconds:state.route?.status==='reachable'?state.route.seconds:null,
+        isCurrent:()=>isCurrentGeneration(generation),
+      });
+      await handle.ready;
+      if (!isCurrentGeneration(generation)) return;
     } else throw new Error('未知服务功能');
     panel.dataset.ready='true';
+    panel.dataset.busy='false';
     marker(feature+'-load-end');
   } catch(error) {
-    if (state.generation!==generation) return;
+    if (!isCurrentGeneration(generation)) return;
     panel.dataset.ready='error';
+    panel.dataset.busy='false';
     alertText(panel,error.message);
     setStatus('加载失败，可重新选择功能');
   }

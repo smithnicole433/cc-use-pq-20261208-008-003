@@ -1,0 +1,390 @@
+便民导览发布性能验收
+预算通过
+
+eager a8497fbe03872d42dd75d10153a89d15f5a7bf2125021f9cd781623e632bd1e6
+  PASS initialGzip 8077.000 / 18000
+  PASS allScriptGzip 8077.000 / 35000
+desk-care Chromium 141.0.7390.37
+  PASS homeMs 81.400 / 7000
+  PASS searchMs 0.300 / 1500
+  PASS routeMs 33.300 / 3000
+  PASS slotsMs 24.100 / 3000
+  PASS homeTransfer 12726.000 / 600000
+  PASS blockingMs 0.000 / 1300
+  PASS cls 0.000 / 0.5
+  PASS homeCls 0.000 / 0.25
+  PASS overflowPx 0.000 / 0
+  PASS controlMovePx 0.000 / 6
+  PASS interactionShift 0.018 / 0.15
+  PASS reachabilityFail 0.000 / 0
+small-meal Chromium 141.0.7390.37
+  PASS homeMs 286.900 / 7000
+  PASS searchMs 0.900 / 1500
+  PASS slotsMs 169.300 / 3000
+  PASS homeTransfer 12726.000 / 600000
+  PASS blockingMs 0.000 / 1300
+  PASS cls 0.000 / 0.5
+  PASS homeCls 0.000 / 0.25
+  PASS overflowPx 0.000 / 0
+  PASS controlMovePx 0.000 / 6
+  PASS interactionShift 0.023 / 0.15
+  PASS reachabilityFail 0.000 / 0
+stair-alternative Chromium 141.0.7390.37
+  PASS homeMs 88.000 / 7000
+  PASS searchMs 0.500 / 1500
+  PASS routeMs 121.400 / 3000
+  PASS homeTransfer 12726.000 / 600000
+  PASS blockingMs 0.000 / 1300
+  PASS cls 0.000 / 0.5
+  PASS homeCls 0.000 / 0.25
+  PASS overflowPx 0.000 / 0
+  PASS controlMovePx 0.000 / 6
+  PASS interactionShift 0.000 / 0.15
+  PASS reachabilityFail 0.000 / 0
+narrow-13-normal Chromium 141.0.7390.37
+  PASS homeMs 82.300 / 7000
+  PASS searchMs 0.300 / 1500
+  PASS routeMs 28.600 / 3000
+  PASS slotsMs 24.200 / 3000
+  PASS homeTransfer 12726.000 / 600000
+  PASS blockingMs 0.000 / 1300
+  PASS cls 0.000 / 0.5
+  PASS homeCls 0.000 / 0.25
+  PASS overflowPx 0.000 / 0
+  PASS controlMovePx 0.000 / 6
+  PASS interactionShift 0.011 / 0.15
+  PASS reachabilityFail 0.000 / 0
+narrow-16-normal Chromium 141.0.7390.37
+  PASS homeMs 93.900 / 7000
+  PASS searchMs 0.300 / 1500
+  PASS routeMs 31.500 / 3000
+  PASS slotsMs 23.000 / 3000
+  PASS homeTransfer 12726.000 / 600000
+  PASS blockingMs 0.000 / 1300
+  PASS cls 0.000 / 0.5
+  PASS homeCls 0.000 / 0.25
+  PASS overflowPx 0.000 / 0
+  PASS controlMovePx 0.000 / 6
+  PASS interactionShift 0.031 / 0.15
+  PASS reachabilityFail 0.000 / 0
+narrow-14-slow Chromium 141.0.7390.37
+  PASS homeMs 307.100 / 7000
+  PASS searchMs 0.600 / 1500
+  PASS routeMs 154.500 / 3000
+  PASS slotsMs 169.500 / 3000
+  PASS homeTransfer 12726.000 / 600000
+  PASS blockingMs 0.000 / 1300
+  PASS cls 0.000 / 0.5
+  PASS homeCls 0.000 / 0.25
+  PASS overflowPx 0.000 / 0
+  PASS controlMovePx 0.000 / 6
+  PASS interactionShift 0.022 / 0.15
+  PASS reachabilityFail 0.000 / 0
+narrow-16-slow Chromium 141.0.7390.37
+  PASS homeMs 306.300 / 7000
+  PASS searchMs 0.900 / 1500
+  PASS routeMs 216.000 / 3000
+  PASS slotsMs 231.800 / 3000
+  PASS homeTransfer 12726.000 / 600000
+  PASS blockingMs 0.000 / 1300
+  PASS cls 0.000 / 0.5
+  PASS homeCls 0.000 / 0.25
+  PASS overflowPx 0.000 / 0
+  PASS controlMovePx 0.000 / 6
+  PASS interactionShift 0.031 / 0.15
+  PASS reachabilityFail 0.000 / 0
+narrow-16-meal Chromium 141.0.7390.37
+  PASS homeMs 271.700 / 7000
+  PASS searchMs 0.500 / 1500
+  PASS slotsMs 159.200 / 3000
+  PASS homeTransfer 12726.000 / 600000
+  PASS blockingMs 0.000 / 1300
+  PASS cls 0.000 / 0.5
+  PASS homeCls 0.000 / 0.25
+  PASS overflowPx 0.000 / 0
+  PASS controlMovePx 0.000 / 6
+  PASS interactionShift 0.011 / 0.15
+  PASS reachabilityFail 0.000 / 0
+narrow-15-blocked Chromium 141.0.7390.37
+  PASS homeMs 84.000 / 7000
+  PASS searchMs 0.700 / 1500
+  PASS routeMs 161.500 / 3000
+  PASS homeTransfer 12726.000 / 600000
+  PASS blockingMs 0.000 / 1300
+  PASS cls 0.000 / 0.5
+  PASS homeCls 0.000 / 0.25
+  PASS overflowPx 0.000 / 0
+  PASS controlMovePx 0.000 / 6
+  PASS interactionShift 0.000 / 0.15
+  PASS reachabilityFail 0.000 / 0
+narrow-15-meal-route Chromium 141.0.7390.37
+  PASS homeMs 252.400 / 7000
+  PASS searchMs 0.700 / 1500
+  PASS routeMs 156.100 / 3000
+  PASS slotsMs 179.200 / 3000
+  PASS homeTransfer 12726.000 / 600000
+  PASS blockingMs 0.000 / 1300
+  PASS cls 0.000 / 0.5
+  PASS homeCls 0.000 / 0.25
+  PASS overflowPx 0.000 / 0
+  PASS controlMovePx 0.000 / 6
+  PASS interactionShift 0.000 / 0.15
+  PASS reachabilityFail 0.000 / 0
+
+lazy 2bcdc513621bca4bd34d1b5c4c6912366fd6b93f2803d7440f40911bd3c46f57
+  PASS initialGzip 3294.000 / 18000
+  PASS allScriptGzip 9576.000 / 35000
+desk-care Chromium 141.0.7390.37
+  PASS homeMs 92.400 / 7000
+  PASS searchMs 0.400 / 1500
+  PASS routeMs 32.900 / 3000
+  PASS slotsMs 25.500 / 3000
+  PASS homeTransfer 8595.000 / 600000
+  PASS blockingMs 0.000 / 1300
+  PASS cls 0.000 / 0.5
+  PASS homeCls 0.000 / 0.25
+  PASS overflowPx 0.000 / 0
+  PASS controlMovePx 0.000 / 6
+  PASS interactionShift 0.000 / 0.15
+  PASS reachabilityFail 0.000 / 0
+small-meal Chromium 141.0.7390.37
+  PASS homeMs 283.000 / 7000
+  PASS searchMs 0.700 / 1500
+  PASS slotsMs 161.800 / 3000
+  PASS homeTransfer 8595.000 / 600000
+  PASS blockingMs 0.000 / 1300
+  PASS cls 0.000 / 0.5
+  PASS homeCls 0.000 / 0.25
+  PASS overflowPx 0.000 / 0
+  PASS controlMovePx 0.000 / 6
+  PASS interactionShift 0.023 / 0.15
+  PASS reachabilityFail 0.000 / 0
+stair-alternative Chromium 141.0.7390.37
+  PASS homeMs 91.900 / 7000
+  PASS searchMs 0.300 / 1500
+  PASS routeMs 114.100 / 3000
+  PASS homeTransfer 8595.000 / 600000
+  PASS blockingMs 0.000 / 1300
+  PASS cls 0.000 / 0.5
+  PASS homeCls 0.000 / 0.25
+  PASS overflowPx 0.000 / 0
+  PASS controlMovePx 0.000 / 6
+  PASS interactionShift 0.000 / 0.15
+  PASS reachabilityFail 0.000 / 0
+narrow-13-normal Chromium 141.0.7390.37
+  PASS homeMs 89.000 / 7000
+  PASS searchMs 0.400 / 1500
+  PASS routeMs 32.000 / 3000
+  PASS slotsMs 24.000 / 3000
+  PASS homeTransfer 8595.000 / 600000
+  PASS blockingMs 0.000 / 1300
+  PASS cls 0.000 / 0.5
+  PASS homeCls 0.000 / 0.25
+  PASS overflowPx 0.000 / 0
+  PASS controlMovePx 0.000 / 6
+  PASS interactionShift 0.011 / 0.15
+  PASS reachabilityFail 0.000 / 0
+narrow-16-normal Chromium 141.0.7390.37
+  PASS homeMs 88.200 / 7000
+  PASS searchMs 0.300 / 1500
+  PASS routeMs 28.300 / 3000
+  PASS slotsMs 24.700 / 3000
+  PASS homeTransfer 8595.000 / 600000
+  PASS blockingMs 0.000 / 1300
+  PASS cls 0.000 / 0.5
+  PASS homeCls 0.000 / 0.25
+  PASS overflowPx 0.000 / 0
+  PASS controlMovePx 0.000 / 6
+  PASS interactionShift 0.031 / 0.15
+  PASS reachabilityFail 0.000 / 0
+narrow-14-slow Chromium 141.0.7390.37
+  PASS homeMs 310.800 / 7000
+  PASS searchMs 0.300 / 1500
+  PASS routeMs 148.200 / 3000
+  PASS slotsMs 169.600 / 3000
+  PASS homeTransfer 8595.000 / 600000
+  PASS blockingMs 0.000 / 1300
+  PASS cls 0.000 / 0.5
+  PASS homeCls 0.000 / 0.25
+  PASS overflowPx 0.000 / 0
+  PASS controlMovePx 0.000 / 6
+  PASS interactionShift 0.022 / 0.15
+  PASS reachabilityFail 0.000 / 0
+narrow-16-slow Chromium 141.0.7390.37
+  PASS homeMs 303.200 / 7000
+  PASS searchMs 1.300 / 1500
+  PASS routeMs 206.400 / 3000
+  PASS slotsMs 230.700 / 3000
+  PASS homeTransfer 8595.000 / 600000
+  PASS blockingMs 0.000 / 1300
+  PASS cls 0.000 / 0.5
+  PASS homeCls 0.000 / 0.25
+  PASS overflowPx 0.000 / 0
+  PASS controlMovePx 0.000 / 6
+  PASS interactionShift 0.031 / 0.15
+  PASS reachabilityFail 0.000 / 0
+narrow-16-meal Chromium 141.0.7390.37
+  PASS homeMs 263.400 / 7000
+  PASS searchMs 0.600 / 1500
+  PASS slotsMs 156.300 / 3000
+  PASS homeTransfer 8595.000 / 600000
+  PASS blockingMs 0.000 / 1300
+  PASS cls 0.000 / 0.5
+  PASS homeCls 0.000 / 0.25
+  PASS overflowPx 0.000 / 0
+  PASS controlMovePx 0.000 / 6
+  PASS interactionShift 0.011 / 0.15
+  PASS reachabilityFail 0.000 / 0
+narrow-15-blocked Chromium 141.0.7390.37
+  PASS homeMs 92.300 / 7000
+  PASS searchMs 0.300 / 1500
+  PASS routeMs 156.700 / 3000
+  PASS homeTransfer 8595.000 / 600000
+  PASS blockingMs 0.000 / 1300
+  PASS cls 0.000 / 0.5
+  PASS homeCls 0.000 / 0.25
+  PASS overflowPx 0.000 / 0
+  PASS controlMovePx 0.000 / 6
+  PASS interactionShift 0.000 / 0.15
+  PASS reachabilityFail 0.000 / 0
+narrow-15-meal-route Chromium 141.0.7390.37
+  PASS homeMs 251.700 / 7000
+  PASS searchMs 0.600 / 1500
+  PASS routeMs 152.600 / 3000
+  PASS slotsMs 176.400 / 3000
+  PASS homeTransfer 8595.000 / 600000
+  PASS blockingMs 0.000 / 1300
+  PASS cls 0.000 / 0.5
+  PASS homeCls 0.000 / 0.25
+  PASS overflowPx 0.000 / 0
+  PASS controlMovePx 0.000 / 6
+  PASS interactionShift 0.000 / 0.15
+  PASS reachabilityFail 0.000 / 0
+
+候选减基准，首屏 gzip -4783 字节
+desk-care
+  homeMs 11.000
+  searchMs 0.100
+  routeMs -0.400
+  slotsMs 1.400
+  homeTransfer -4131.000
+  blockingMs 0.000
+  cls 0.000
+  homeCls 0.000
+  overflowPx 0.000
+  controlMovePx 0.000
+  interactionShift -0.018
+  reachabilityFail 0.000
+small-meal
+  homeMs -3.900
+  searchMs -0.200
+  slotsMs -7.500
+  homeTransfer -4131.000
+  blockingMs 0.000
+  cls 0.000
+  homeCls 0.000
+  overflowPx 0.000
+  controlMovePx 0.000
+  interactionShift 0.000
+  reachabilityFail 0.000
+stair-alternative
+  homeMs 3.900
+  searchMs -0.200
+  routeMs -7.300
+  homeTransfer -4131.000
+  blockingMs 0.000
+  cls 0.000
+  homeCls 0.000
+  overflowPx 0.000
+  controlMovePx 0.000
+  interactionShift 0.000
+  reachabilityFail 0.000
+narrow-13-normal
+  homeMs 6.700
+  searchMs 0.100
+  routeMs 3.400
+  slotsMs -0.200
+  homeTransfer -4131.000
+  blockingMs 0.000
+  cls 0.000
+  homeCls 0.000
+  overflowPx 0.000
+  controlMovePx 0.000
+  interactionShift 0.000
+  reachabilityFail 0.000
+narrow-16-normal
+  homeMs -5.700
+  searchMs 0.000
+  routeMs -3.200
+  slotsMs 1.700
+  homeTransfer -4131.000
+  blockingMs 0.000
+  cls 0.000
+  homeCls 0.000
+  overflowPx 0.000
+  controlMovePx 0.000
+  interactionShift 0.000
+  reachabilityFail 0.000
+narrow-14-slow
+  homeMs 3.700
+  searchMs -0.300
+  routeMs -6.300
+  slotsMs 0.100
+  homeTransfer -4131.000
+  blockingMs 0.000
+  cls 0.000
+  homeCls 0.000
+  overflowPx 0.000
+  controlMovePx 0.000
+  interactionShift 0.000
+  reachabilityFail 0.000
+narrow-16-slow
+  homeMs -3.100
+  searchMs 0.400
+  routeMs -9.600
+  slotsMs -1.100
+  homeTransfer -4131.000
+  blockingMs 0.000
+  cls 0.000
+  homeCls 0.000
+  overflowPx 0.000
+  controlMovePx 0.000
+  interactionShift 0.000
+  reachabilityFail 0.000
+narrow-16-meal
+  homeMs -8.300
+  searchMs 0.100
+  slotsMs -2.900
+  homeTransfer -4131.000
+  blockingMs 0.000
+  cls 0.000
+  homeCls 0.000
+  overflowPx 0.000
+  controlMovePx 0.000
+  interactionShift 0.000
+  reachabilityFail 0.000
+narrow-15-blocked
+  homeMs 8.300
+  searchMs -0.400
+  routeMs -4.800
+  homeTransfer -4131.000
+  blockingMs 0.000
+  cls 0.000
+  homeCls 0.000
+  overflowPx 0.000
+  controlMovePx 0.000
+  interactionShift 0.000
+  reachabilityFail 0.000
+narrow-15-meal-route
+  homeMs -0.700
+  searchMs -0.100
+  routeMs -3.500
+  slotsMs -2.800
+  homeTransfer -4131.000
+  blockingMs 0.000
+  cls 0.000
+  homeCls 0.000
+  overflowPx 0.000
+  controlMovePx 0.000
+  interactionShift 0.000
+  reachabilityFail 0.000

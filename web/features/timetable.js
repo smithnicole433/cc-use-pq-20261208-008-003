@@ -1,4 +1,4 @@
-import {make,button,field,marker,serviceHeader} from '../dom.js';
+import {make,button,field,marker,serviceHeader,loadingBlock} from '../dom.js';
 import {availableWindows,chooseWindow,groupByPart,nextWindow} from '../../domain/appointments.js';
 
 function renderList(parent,items,chosen) {
@@ -20,19 +20,25 @@ function renderList(parent,items,chosen) {
   if (!items.length) parent.append(make('p','当天没有预约时段。'));
 }
 
-export function mountTimetable(container,{service,criteria,windows,travelSeconds}) {
+export function mountTimetable(container,{service,criteria,windowsPromise,travelSeconds,isCurrent}) {
   const root=make('section','',{class:'feature timetable-feature','data-feature':'slots'});
   root.append(serviceHeader(service));
   const people=make('input','',{type:'number',id:'people',min:1,max:12,value:1});
   const controls=make('div','',{class:'inline-form'});
-  controls.append(field('人数',people),button('查看可办理时段','refresh-slots'));
-  const list=make('div','',{id:'slots','aria-live':'polite'});
+  const refresh=button('查看可办理时段','refresh-slots',{disabled:true});
+  controls.append(field('人数',people),refresh);
+  const list=make('div','',{id:'slots','aria-live':'polite','aria-busy':'true'});
   const result=make('div','',{id:'slot-result',role:'status'});
-  const info=make('p',travelSeconds===null?'尚未规划路线':('按已规划路程 '+Math.ceil(travelSeconds/60)+' 分钟估算到达'));
+  const info=make('p',travelSeconds===null?'尚未规划路线':('按已规划路程 '+Math.ceil(travelSeconds/60)+' 分钟估算到达'),
+    {class:'travel-info'});
+  list.append(loadingBlock('可办理时段数据加载中…'));
   root.append(info,controls,result,list);
+  container.replaceChildren(root);
+
   let chosen=null;
   let items=[];
-  function refresh() {
+  let windows=null;
+  function refreshList() {
     marker('slots-update-begin');
     try {
       items=availableWindows(windows,service,{...criteria,people:Number(people.value),travelSeconds:travelSeconds??0});
@@ -49,7 +55,7 @@ export function mountTimetable(container,{service,criteria,windows,travelSeconds
     }
     marker('slots-update-end');
   }
-  controls.querySelector('button').addEventListener('click',refresh);
+  refresh.addEventListener('click',refreshList);
   list.addEventListener('click',event=>{
     const id=event.target.closest('[data-choose]')?.dataset.choose;
     if (!id) return;
@@ -64,6 +70,14 @@ export function mountTimetable(container,{service,criteria,windows,travelSeconds
       result.dataset.selected='';
     }
   });
-  container.replaceChildren(root);
-  refresh();
+
+  // 人数与刷新操作区先就位；时段数据到达后填充列表，选择控件出现后不再整体移动操作区。
+  const ready=(async()=>{
+    windows=await windowsPromise;
+    if (isCurrent&&!isCurrent()) return;
+    list.setAttribute('aria-busy','false');
+    refresh.disabled=false;
+    refreshList();
+  })();
+  return {ready};
 }
